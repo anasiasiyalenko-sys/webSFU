@@ -1,0 +1,2 @@
+body {display:flex;align-items:center;justify-content:center;min-height:calc(100vh - 16px)}
+.display,.line {display:flex}.display {gap:5vmin}.digit {display:flex;flex-direction:column}.line div {width:8vmin;height:8vmin}.ink {background:#ae326d}

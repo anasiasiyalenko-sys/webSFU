@@ -1,0 +1,13 @@
+@font-face {font-family:Title;src:url("../fonts/CascadiaCode.ttf")}
+* {box-sizing:border-box} html {scroll-behavior:smooth} body {margin:0;background:#fff;color:#87244f;font:14px/1.65 system-ui,sans-serif}
+main {max-width:840px;margin-inline:auto;padding:clamp(16px,5vw,56px)} article {background-color:white;padding-inline:5%;padding-block:24px;border:1px solid #ddd;border-radius:12px;box-shadow:0 3px 15px #0001}
+h1,h2 {font-family:Title,monospace;line-height:1.25;letter-spacing:-.035em} h1 {font-size:24px} h2 {font-size:18px} a {color:#73103e;text-underline-offset:3px}
+section {display:flow-root;clear:both;scroll-margin-top:16px} figure {width:145px;text-align:center} figure img {width:100%;height:auto;vertical-align:middle} figcaption {font-size:12px;color:#79425f}
+.left {float:left;margin:0 20px 8px 0}.right {float:right;margin:0 0 8px 20px}.center {margin:16px auto}
+table {border-collapse:collapse;width:100%;font-family:Georgia,serif}
+caption {font-weight:bold;text-align:left;padding-bottom:.5em;caption-side:top}
+td,th {border:2px solid white;padding:4px 8px;text-align:left;background:#fbd7b4}
+thead th,tfoot td {background:#f69546;color:#24190e}
+tbody tr:nth-child(odd)>:nth-child(even),tbody tr:nth-child(even)>:nth-child(odd) {background:#f3eddd}
+a:focus-visible,summary:focus-visible {outline:2px solid #73103e;outline-offset:3px}
+.icons {list-style-image:url("../img/point.svg")} pre {background:#172739;color:white;padding:16px;overflow-x:auto;border-left:4px solid #efb54e} .keyword {color:#eab8ff}.number {color:#ffda77} footer {border-top:1px solid #ddd;overflow-wrap:anywhere} code {font-family:monospace} nav ol {list-style-type:decimal} details {cursor:pointer}
