@@ -1,2 +1,14 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Список покупок</title><link rel="stylesheet" href="css/style.css"><script defer src="js/shopping.js"></script></head><body><main><a href="index.html">К заданиям</a><h1>Список покупок</h1><form><label>Название <input name="title" required></label><label>Цена за единицу, ₽ <input name="price" type="number" min="0.01" max="100000000" step=".01" required></label><label>Количество <input name="qty" type="number" min="1" max="100000" step="1" value="1" required></label><button type="submit">Добавить</button><button type="button" id="cancel" hidden>Отмена</button></form><div class="scroll"><table><thead><tr><th>Покупка</th><th>Цена</th><th>Количество</th><th>Стоимость</th><th>Действия</th></tr></thead><tbody></tbody></table></div><p>Итого: <output aria-live="polite"></output></p></main></body></html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Список покупок</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/react-runtime.js"></script>
+  <script defer src="js/shopping.js"></script>
+</head>
+<body>
+  <main id="root"></main>
+</body>
+</html>

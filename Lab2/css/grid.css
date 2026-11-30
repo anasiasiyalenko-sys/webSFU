@@ -1,2 +1,0 @@
-.row,.column,.cell {display:flex;min-width:0;flex-basis:0}.column {flex-direction:column}.column>div {flex:none;height:calc(var(--rows)*150px)}.row {align-items:stretch}.cell {box-shadow:inset 0 0 0 15px black;align-items:center;justify-content:center;overflow:hidden;text-align:center}
-@media(min-width:768px){.s320{display:none}.s768{display:block}} @media(min-width:1200px){.s768{display:none}.s1200{display:block}}
