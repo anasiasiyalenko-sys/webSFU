@@ -36,7 +36,7 @@ function PostForm({ save }) {
 
 function Post({ post, linked, remove }) {
   return h('article', null,
-    h('h2', null, linked ? h('a', { href: '#post/' + post.id }, post.title) : post.title),
+    h('h2', null, linked ? h('a', { href: 'posts.html?id=' + encodeURIComponent(post.id) }, post.title) : post.title),
     h('p', null, post.text),
     h('time', { dateTime: post.date }, new Date(post.date).toLocaleString('ru-RU')),
     h('button', { onClick: () => remove(post.id) }, 'Удалить'));
@@ -50,42 +50,49 @@ function PostList({ posts, linked, remove }) {
 function AppComponent() {
   const routed = document.body.dataset.mode === 'pages';
   const [posts, setPosts] = useState(loadPosts);
-  const [route, setRoute] = useState(location.hash);
+  const params = new URLSearchParams(location.search);
+  const postId = params.get('id');
   useEffect(() => {
-    const change = () => setRoute(location.hash);
-    window.addEventListener('hashchange', change);
-    return () => window.removeEventListener('hashchange', change);
+    const restore = event => {
+      if (event.persisted) setPosts(loadPosts());
+    };
+    window.addEventListener('pageshow', restore);
+    return () => window.removeEventListener('pageshow', restore);
   }, []);
-  useEffect(() => {
-    try { localStorage.setItem(storageKey, JSON.stringify(posts)); }
-    catch { /* The current session still holds the list. */ }
-  }, [posts]);
+
+  function updatePosts(next) {
+    setPosts(next);
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(next));
+    } catch {
+      return;
+    }
+    if (routed) location.assign('posts.html');
+  }
 
   function save(title, text) {
     const post = { id: crypto.randomUUID(), title, text, date: new Date().toISOString() };
-    setPosts(current => [post, ...current]);
-    if (routed) location.hash = 'list';
+    updatePosts([post, ...posts]);
   }
   function remove(id) {
-    setPosts(current => current.filter(post => post.id !== id));
-    if (routed) location.hash = 'list';
+    updatePosts(posts.filter(post => post.id !== id));
   }
 
   const list = h(PostList, { posts, linked: routed, remove });
   let view = list;
   if (!routed) {
     view = h(React.Fragment, null, h(PostForm, { save }), list);
-  } else if (route === '#new') {
+  } else if (params.get('page') === 'new') {
     view = h(PostForm, { save });
-  } else if (route.startsWith('#post/')) {
-    const post = posts.find(item => item.id === route.slice(6));
+  } else if (postId !== null) {
+    const post = posts.find(item => item.id === postId);
     view = post ? h(Post, { post, remove }) : h('p', null, 'Публикация не найдена.');
   }
   return h(React.Fragment, null,
     h('a', { href: 'index.html' }, 'К заданиям'),
     h('h1', null, 'Публикации'),
-    routed && h('nav', null, h('a', { href: '#list' }, 'Все публикации'),
-      h('a', { href: '#new' }, 'Добавить публикацию')), view);
+    routed && h('nav', null, h('a', { href: 'posts.html' }, 'Все публикации'),
+      h('a', { href: 'posts.html?page=new' }, 'Добавить публикацию')), view);
 }
 
 ReactDOM.createRoot(document.querySelector('#root')).render(h(AppComponent));
